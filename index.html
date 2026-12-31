@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123f3b">
+<title>Amsterdam · 6–8 gennaio 2027</title>
+<link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#163d39;--teal:#17665d;--mint:#e8f2ed;--coral:#d96d54;--cream:#fbf7ef;--gold:#e5b85c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#233b38;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#103c38,#1d6b61);color:#fff;padding:30px 20px 26px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-28px;top:-42px;width:190px;height:190px;border:2px solid #ffffff30;border-radius:48%;box-shadow:0 0 0 18px #ffffff0d,0 0 0 38px #ffffff0a}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#c5e0d5;font-weight:700}
+h1{font:700 clamp(32px,8vw,48px)/1.02 Georgia,serif;margin:12px 0 8px;max-width:500px}
+header p{margin:0;color:#e0eee8;max-width:470px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:5px 11px;font-size:12px}
+main{max-width:900px;margin:auto;padding:18px 14px 50px}
+.nav{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;position:sticky;top:0;background:var(--cream);z-index:500}
+.nav a{white-space:nowrap;text-decoration:none;background:#fff;border:1px solid #dce5df;border-radius:30px;padding:8px 13px;color:var(--ink);font-weight:650;font-size:13px}
+h2{font:700 27px Georgia,serif;color:var(--ink);margin:28px 0 5px}
+.sub{color:#60736e;margin:0 0 15px;font-size:14px}
+#map{height:370px;border-radius:18px;border:1px solid #d6e1db;z-index:1;box-shadow:0 5px 18px #183e3610}
+.maptools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+button,.btn{border:0;border-radius:24px;padding:9px 13px;background:var(--teal);color:white;font-weight:650;text-decoration:none;font-size:13px;cursor:pointer}
+button.alt,.btn.alt{background:#e8f0eb;color:var(--ink);border:1px solid #d7e3dc}
+.day{margin-top:27px}.dayhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.daynum{width:43px;height:43px;border-radius:14px;background:var(--coral);color:white;display:grid;place-items:center;font-weight:800}
+.dayhead h2{margin:0}.dayhead small{display:block;color:#71817c;font:600 12px system-ui}
+.card{background:white;border:1px solid #e3e9e4;border-radius:17px;overflow:hidden;margin:12px 0;box-shadow:0 4px 14px #183e3608}
+.photo{height:160px;background:linear-gradient(120deg,#d4e5dc,#9bbdb0);position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo span{position:absolute;bottom:10px;left:12px;background:#103c38d9;color:white;border-radius:20px;padding:4px 9px;font-size:11px}
+.content{padding:14px}.topline{display:flex;justify-content:space-between;gap:8px;align-items:start}
+h3{margin:0;color:var(--ink);font:700 21px Georgia,serif}
+.time{font-size:12px;font-weight:750;color:#a64d3d;background:#fff0eb;border-radius:20px;padding:5px 8px;white-space:nowrap}
+p{margin:8px 0;color:#536660;font-size:14px}
+.address{font-size:13px;color:#405a53;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions a{font-size:12px;padding:8px 11px}
+.note{background:#fff5e3;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;color:#665333;font-size:13px;margin:14px 0}
+.essentials{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.info{background:#fff;border:1px solid #e1e9e3;border-radius:14px;padding:13px}
+.info b{display:block;color:var(--ink);margin-bottom:4px}
+footer{background:#123f3b;color:#dcebe5;padding:22px 18px;text-align:center;font-size:12px}
+a{color:var(--teal)}.leaflet-popup-content{font-family:system-ui}.leaflet-popup-content a{font-weight:700}
+@media(min-width:700px){main{padding:24px 24px 60px}.photo{height:190px}.card{display:grid;grid-template-columns:260px 1fr}.photo{height:100%;min-height:180px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">Mini guida di viaggio · Paesi Bassi</div><h1>Amsterdam,<br>tra canali e capolavori</h1><p>Tre giorni da vivere a piedi, tra musei, case storiche, mercati e scorci da cartolina.</p><div class="pills"><span class="pill">6–8 gennaio 2027</span><span class="pill">2 persone</span><span class="pill">Hotel Nicolaas Witsen</span></div></header>
+<main>
+<nav class="nav"><a href="#mappa">🗺️ Mappa</a><a href="#giorno1">6 gen · Centro</a><a href="#giorno2">7 gen · Musei</a><a href="#giorno3">8 gen · Canali</a><a href="#info">Info utili</a></nav>
+<section id="mappa"><h2>La città, tappa per tappa</h2><p class="sub">Tocca un segnaposto per i dettagli. Seleziona un giorno per evidenziare il percorso.</p><div id="map"></div><div class="maptools"><button onclick="showDay('all')">Tutte le tappe</button><button class="alt" onclick="showDay('d1')">6 gennaio</button><button class="alt" onclick="showDay('d2')">7 gennaio</button><button class="alt" onclick="showDay('d3')">8 gennaio</button></div></section>
+<section class="day" id="giorno1"><div class="dayhead"><div class="daynum">06</div><div><small>MERCOLEDÌ · POMERIGGIO / SERA</small><h2>Il centro storico</h2></div></div><div class="note">Giornata leggera dopo il viaggio. Orari indicativi: adattateli all'orario effettivo di arrivo. Begijnhof da visitare solo se ancora accessibile.</div><div id="cards-d1"></div></section>
+<section class="day" id="giorno2"><div class="dayhead"><div class="daynum">07</div><div><small>GIOVEDÌ · ARTE E ARCHITETTURA</small><h2>I grandi musei</h2></div></div><div class="note">Van Gogh Museum: 9:00–18:00 in questa settimana (il venerdì fino alle 21:00). Rijksmuseum: 9:00–17:00. Entrambi richiedono una fascia d'ingresso prenotata.</div><div id="cards-d2"></div></section>
+<section class="day" id="giorno3"><div class="dayhead"><div class="daynum">08</div><div><small>VENERDÌ · CANALI, JORDAAN E REMBRANDT</small><h2>L'ultimo giorno</h2></div></div><div class="note">Il Rembrandthuis è chiuso giovedì 7 gennaio 2027: è quindi inserito qui. Lasciate i bagagli in hotel e prevedete il trasferimento in aeroporto con adeguato margine.</div><div id="cards-d3"></div></section>
+<section id="info"><h2>Informazioni essenziali</h2><p class="sub">Indirizzi, prenotazioni e ultimi promemoria.</p><div class="essentials"><div class="info"><b>🏨 Hotel Nicolaas Witsen</b>Nicolaas Witsenstraat 4, 1017 ZH Amsterdam<br><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hotel+Nicolaas+Witsen+Amsterdam">Apri indicazioni</a></div><div class="info"><b>🎟️ Casa di Anna Frank</b>Westermarkt 20, 1016 GV Amsterdam<br>Biglietti esclusivamente online con fascia oraria.<br><a target="_blank" href="https://www.annefrank.org/en/museum/tickets/">Biglietti ufficiali</a></div><div class="info"><b>✈️ Aeroporto</b>Schiphol (se il vostro volo parte da qui). Volo previsto alle 21:20.<br><a target="_blank" href="https://www.schiphol.nl/en/">Sito Schiphol</a></div><div class="info"><b>📌 Nota sui mercati</b>Il Bloemenmarkt in gennaio propone soprattutto bulbi e souvenir, non le fioriture primaverili. Waterlooplein è un mercato all'aperto: verifica eventuali variazioni meteo.</div></div><div class="note"><b>Da prenotare per primi:</b> Casa di Anna Frank (posti limitati), Van Gogh Museum e Rijksmuseum. Il biglietto del Rijksmuseum richiede una fascia oraria; nel 2027 il prezzo adulto pubblicato è €26,50.</div></section>
+</main><footer>Amsterdam · 6–8 gennaio 2027<br>Una guida da tenere a portata di mano durante il viaggio.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const places=[
+{id:'hotel',day:'d1',name:'Hotel Nicolaas Witsen',time:'Base',addr:'Nicolaas Witsenstraat 4, 1017 ZH Amsterdam',lat:52.3577,lon:4.8954,desc:'Punto di partenza e rientro. Deposito bagagli da confermare con la struttura.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Amsterdam%20canal%20houses.jpg'},
+{id:'seven',day:'d1',name:'Reguliersgracht · Sette ponti',time:'16:30',addr:'Reguliersgracht, 1017 Amsterdam',lat:52.3630,lon:4.8960,desc:'Uno degli scorci più fotografati della cintura dei canali.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Amsterdam%20Reguliersgracht.jpg'},
+{id:'begijn',day:'d1',name:'Begijnhof',time:'17:15',addr:'Begijnhof, 1012 WS Amsterdam',lat:52.3680,lon:4.8898,desc:'Cortile storico e tranquillo nel cuore della città. Accesso soggetto agli orari del complesso.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Begijnhof%20Amsterdam.jpg'},
+{id:'dam',day:'d1',name:'Piazza Dam e Palazzo Reale',time:'17:45',addr:'Dam, 1012 RJ Amsterdam',lat:52.3731,lon:4.8932,desc:'La piazza monumentale del centro storico.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Dam%20Square%20Amsterdam.jpg'},
+{id:'waag',day:'d1',name:'De Waag · Nieuwmarkt',time:'18:15',addr:'Nieuwmarkt 4, 1012 CR Amsterdam',lat:52.3728,lon:4.9003,desc:'Edificio storico medievale nella piazza Nieuwmarkt.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/De%20Waag%20Amsterdam.jpg'},
+{id:'red',day:'d1',name:'Quartiere a luci rosse',time:'19:00',addr:'Oudezijds Achterburgwal, Amsterdam',lat:52.3722,lon:4.8970,desc:'Passeggiata serale rispettosa delle regole locali: non fotografare le lavoratrici e le vetrine.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Amsterdam%20Red%20Light%20District.jpg'},
+{id:'vangogh',day:'d2',name:'Van Gogh Museum',time:'09:00–11:30',addr:'Museumplein 6, 1071 DJ Amsterdam',lat:52.3584,lon:4.8811,desc:'La più grande collezione museale di opere di Van Gogh. 2–2,5 ore consigliate. Prenotazione con orario obbligatoria.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Van%20Gogh%20Museum%20Amsterdam.jpg',url:'https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours',ticket:'https://www.vangoghmuseum.nl/en/visit/tickets'},
+{id:'rijks',day:'d2',name:'Rijksmuseum',time:'12:15–16:30',addr:'Museumstraat 1, 1071 XX Amsterdam',lat:52.3600,lon:4.8852,desc:'La Ronda di notte, Vermeer e i maestri olandesi. Apertura 9:00–17:00; ingresso con fascia oraria.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Rijksmuseum%20Amsterdam.jpg',url:'https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices',ticket:'https://www.rijksmuseum.nl/en/tickets'},
+{id:'cafe',day:'d2',name:'Café Americain',time:'18:00',addr:'Leidseplein 28, 1017 PT Amsterdam',lat:52.3644,lon:4.8838,desc:'Grand café in stile Art Déco, perfetto per aperitivo o cena. Verificare disponibilità e prenotare.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Cafe%20Americain%20Amsterdam.jpg'},
+{id:'anne',day:'d3',name:'Casa di Anna Frank',time:'09:00–10:30',addr:'Westermarkt 20, 1016 GV Amsterdam',lat:52.3752,lon:4.8840,desc:'Visita intensa e importante. Biglietti solo online con fascia oraria; prenotare appena possibile.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Anne%20Frank%20House%20Amsterdam.jpg',url:'https://www.annefrank.org/en/museum/tickets/'},
+{id:'jordaan',day:'d3',name:'Jordaan e Nove Stradine',time:'10:30–11:45',addr:'Jordaan / De 9 Straatjes, Amsterdam',lat:52.3740,lon:4.8830,desc:'Passeggiata tra canali, boutique indipendenti, negozi vintage e caffè.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Jordaan%20Amsterdam.jpg'},
+{id:'katten',day:'d3',name:'KattenKabinet',time:'12:30–13:15',addr:'Herengracht 497, 1017 BT Amsterdam',lat:52.3659,lon:4.8943,desc:'Piccolo museo dedicato ai gatti nell’arte. Orario pubblicato: 12:00–17:00, martedì–domenica; controllare prima della visita.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/KattenKabinet%20Amsterdam.jpg',url:'https://www.kattenkabinet.nl/'},
+{id:'flowers',day:'d3',name:'Bloemenmarkt · Mercato dei fiori',time:'13:15–13:45',addr:'Singel 630–600, 1017 AZ Amsterdam',lat:52.3665,lon:4.8910,desc:'Mercato galleggiante sul Singel. In gennaio prevalgono bulbi, piante e souvenir.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Bloemenmarkt%20Amsterdam.jpg'},
+{id:'rem',day:'d3',name:'Museo di Rembrandt',time:'14:30–15:45',addr:'Jodenbreestraat 4, 1011 NK Amsterdam',lat:52.3694,lon:4.9010,desc:'La casa in cui Rembrandt visse e lavorò. Venerdì 8 gennaio: apertura 10:00–17:00. Chiuso giovedì 7 gennaio.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20House%20Museum%20Amsterdam.jpg',url:'https://www.rembrandthuis.nl/en/plan-your-visit/visitor-information/opening-hours-fees/',ticket:'https://www.rembrandthuis.nl/en/tickets/'},
+{id:'water',day:'d3',name:'Waterlooplein Market',time:'15:45–16:45',addr:'Waterlooplein, 1011 PG Amsterdam',lat:52.3678,lon:4.9007,desc:'Mercato delle pulci con vintage e oggetti curiosi. Venerdì indicativamente 9:30–18:00.',photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Waterlooplein%20market%20Amsterdam.jpg'}
+];
+const map=L.map('map').setView([52.369,4.891],14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const markers={},lines={};
+places.forEach(p=>{const m=L.marker([p.lat,p.lon]).addTo(map).bindPopup(`<b>${p.name}</b><br>${p.time}<br>${p.addr}<br><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.addr)}">Apri in Google Maps ↗</a>`);markers[p.id]=m;});
+['d1','d2','d3'].forEach(day=>{const pts=places.filter(p=>p.day===day);lines[day]=L.polyline(pts.map(p=>[p.lat,p.lon]),{color:day==='d1'?'#d96d54':day==='d2'?'#1a766b':'#c49335',weight:4,opacity:.8,dashArray:'7 7'});});
+function showDay(day){Object.values(lines).forEach(l=>map.removeLayer(l));if(day==='all'){Object.values(markers).forEach(m=>m.addTo(map));map.setView([52.369,4.891],14)}else{lines[day].addTo(map);const pts=places.filter(p=>p.day===day);const group=L.featureGroup(pts.map(p=>markers[p.id]));map.fitBounds(group.getBounds().pad(.18));}}
+function card(p){const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.addr);return `<article class="card"><div class="photo"><img loading="lazy" src="${p.photo}" alt="${p.name}" onerror="this.style.display='none'"><span>${p.day==='d1'?'CENTRO':p.day==='d2'?'MUSEI':'ULTIMO GIORNO'}</span></div><div class="content"><div class="topline"><h3>${p.name}</h3><span class="time">${p.time}</span></div><div class="address">📍 ${p.addr}</div><p>${p.desc}</p><div class="actions"><a class="btn" target="_blank" href="${maps}">Apri mappa ↗</a>${p.ticket?`<a class="btn alt" target="_blank" href="${p.ticket}">Biglietti</a>`:''}${p.url?`<a class="btn alt" target="_blank" href="${p.url}">Sito ufficiale</a>`:''}<button class="alt" onclick="focusPlace('${p.id}')">Mostra sulla mappa</button></div></div></article>`}
+document.getElementById('cards-d1').innerHTML=places.filter(p=>p.day==='d1').map(card).join('');
+document.getElementById('cards-d2').innerHTML=places.filter(p=>p.day==='d2').map(card).join('');
+document.getElementById('cards-d3').innerHTML=places.filter(p=>p.day==='d3').map(card).join('');
+function focusPlace(id){const p=places.find(x=>x.id===id);map.setView([p.lat,p.lon],16);markers[id].openPopup();document.getElementById('mappa').scrollIntoView({behavior:'smooth'});}
+showDay('all');
+</script>
+</body></html>
